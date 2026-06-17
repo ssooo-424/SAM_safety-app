@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>행동 선택</title>
+  <style>
+    /* ✅ UI 수정: 화면 중앙이 아니라 상단 15% 지점에 배치 */
+    body { 
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; 
+      margin: 0; 
+      padding: 0;
+      background-color: #f5f7f9; 
+      display: flex; 
+      justify-content: center; /* 가로 중앙 */
+      align-items: flex-start; /* 세로 상단 */
+      min-height: 100vh; 
+      padding-top: 15vh; /* 위에서 15% 띄움 */
+      box-sizing: border-box;
+    }
+
+    .card { 
+      border: 1px solid #e1e4e8; 
+      border-radius: 16px; 
+      padding: 40px 32px; 
+      width: 90%; 
+      max-width: 580px; 
+      background: #fff; 
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+      text-align: center; 
+    }
+
+    h1 { 
+      font-size: 1.5rem; 
+      margin-top: 0; 
+      margin-bottom: 24px; 
+      color: #1a1a1a; 
+    }
+
+    /* 시나리오 박스 (말풍선 느낌) */
+    .scenario-box { 
+      background: #eef2f5; 
+      border-radius: 12px; 
+      padding: 24px; 
+      font-size: 1.1rem; 
+      line-height: 1.6; 
+      color: #333; 
+      margin-bottom: 32px; 
+      text-align: left;
+      border-left: 5px solid #007bff;
+    }
+    
+    .loading { 
+      color: #888; 
+      font-style: italic; 
+    }
+
+    /* 버튼 영역 */
+    .actions { 
+      display: flex; 
+      gap: 16px; 
+      justify-content: center; 
+    }
+    .btn { 
+      flex: 1; 
+      padding: 16px; 
+      border-radius: 12px; 
+      border: none; 
+      font-size: 1.1rem; 
+      font-weight: bold; 
+      cursor: pointer; 
+      transition: transform 0.1s, box-shadow 0.2s; 
+    }
+    .btn:active { 
+      transform: scale(0.98); 
+    }
+    
+    .btn-stop { 
+      background: #fff; 
+      color: #d32f2f; 
+      border: 2px solid #d32f2f; 
+    }
+    .btn-stop:hover { 
+      background: #ffebee; 
+      box-shadow: 0 4px 12px rgba(211,47,47,0.2); 
+    }
+
+    .btn-go { 
+      background: #111; 
+      color: #fff; 
+    }
+    .btn-go:hover { 
+      background: #333; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2); 
+    }
+
+    /* 로딩 인디케이터 */
+    .loader {
+      display: none;
+      margin-top: 20px;
+      font-size: 0.95rem;
+      color: #666;
+    }
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(0,0,0,0.1);
+      border-radius: 50%;
+      border-top-color: #007bff;
+      animation: spin 1s ease-in-out infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🚨 상황 발생</h1>
+    
+    <div class="scenario-box loading" id="scenario-box">
+      설문 데이터를 바탕으로 상황을 분석 중입니다...
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-stop" onclick="handleChoice('Stop')">
+        🛑 멈춘다
+        <div style="font-size:0.85rem; font-weight:normal; margin-top:4px;">(작업 중지 및 점검)</div>
+      </button>
+      <button class="btn btn-go" onclick="handleChoice('Go')">
+        ⚠️ 강행한다
+        <div style="font-size:0.85rem; font-weight:normal; margin-top:4px;">(일정대로 계속 진행)</div>
+      </button>
+    </div>
+
+    <div class="loader" id="loader">
+      <div class="spinner"></div> 결과를 준비하고 있습니다...
+    </div>
+  </div>
+
+  <script>
+    // 1. 저장된 설문 데이터 불러오기
+    const rawData = localStorage.getItem("preSurveyResult");
+    let parsedData = null;
+
+    if (!rawData) {
+      alert("설문 데이터가 없습니다. 처음으로 돌아갑니다.");
+      window.location.href = "/";
+    } else {
+      try {
+        parsedData = JSON.parse(rawData);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // 2. 페이지 로드 시, LLM에 맥락(Context) 생성 요청
+    (async function init() {
+      if (!parsedData) return;
+      
+      try {
+        // 서버로 설문 데이터를 보내서 "시나리오 요약" 요청
+        const res = await fetch("/api/context", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ payload: parsedData.data }) 
+        });
+        
+        const json = await res.json();
+        
+        const box = document.getElementById("scenario-box");
+        if (json.ok && json.text) {
+          // 성공 시 텍스트 교체
+          box.innerText = json.text;
+          box.classList.remove("loading");
+        } else {
+          // 실패 시 기본 멘트
+          throw new Error("Text generation failed");
+        }
+      } catch (e) {
+        console.warn("LLM 로딩 실패, 기본 텍스트 사용:", e);
+        const box = document.getElementById("scenario-box");
+        box.innerText = "위험 요소를 발견했습니다. 하지만 일정 압박과 주변 분위기 때문에 망설여집니다. 당신이라면 어떻게 하시겠습니까?";
+        box.classList.remove("loading");
+      }
+    })();
+
+    // 3. 버튼 클릭 핸들러 (이 부분만 교체됨!)
+    function handleChoice(branch) {
+      // UI 업데이트 (로딩 표시)
+      document.getElementById("loader").style.display = "block";
+      document.querySelectorAll("button").forEach(btn => btn.disabled = true);
+
+      // 사용자의 선택(Stop 또는 Go) 저장
+      localStorage.setItem("branchChoice", branch);
+      
+      // next.js에서 저장해둔 조건(C1, C2, C3) 꺼내기
+      const cond = localStorage.getItem("chosenCondition") || localStorage.getItem("selectedCondition");
+      
+      // ✅ 선택 후 각각의 결과 페이지로 이동
+      setTimeout(() => {
+        if (cond === "C1") window.location.href = "/c1.html";
+        else if (cond === "C2") window.location.href = "/c2.html";
+        else if (cond === "C3") window.location.href = "/c3.html";
+        else window.location.href = "/c1.html"; // 기본값
+      }, 500);
+    }
+  </script>
+</body>
+</html>

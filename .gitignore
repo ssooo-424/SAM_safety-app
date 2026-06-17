@@ -1,0 +1,56 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 🔐 절대 올리면 안 되는 민감 정보
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+.env
+.env.*
+*.key
+*-service-account*.json
+google-credentials*.json
+credentials*.json
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 👤 참가자 개인정보 / 실험 데이터 (연구윤리상 비공개)
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+data/
+survey/
+followup/
+chat_logs/
+results/
+*.participant.json
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 📚 KOSHA 원본 사고사례 (hwp/pdf 수백 개) — 용량 크고 불필요
+#    ※ C1이 쓰는 extracted_images(54개)와 cases JSON은 올림 (재현성)
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+아카이브/
+archive/
+kosha_accident_cases/
+*.hwp
+*.pdf
+
+# (단, data_generated/extracted_images 안의 이미지는 위 *.pdf 와 무관하게 올라감)
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 📦 의존성 / 빌드 산출물
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 🗑️ 로그 / 임시 / OS 파일
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+*.log
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+.vscode/
+# ��뷮�����ʿ䡤���赥���� �߰� ����
+data_generated/images.egg
+data_generated/images/
+data_generated/nosurvey_*.json
+safety-research-db-api_key_google.json
+*.egg
