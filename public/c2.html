@@ -87,6 +87,15 @@
       font-family: 'Pretendard', sans-serif;
       border-radius: 4px;
     }
+    .rule-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px; margin-bottom: 12px;
+      background: #fff; border: 2px solid #e0d5c0; border-radius: 10px; transition: border-color 0.2s, background 0.2s; cursor: pointer; }
+    .rule-item.checked { border-color: #28a745; background: #f0fff4; }
+    .rule-item input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; cursor: pointer; accent-color: #28a745; }
+    .rule-item .rule-text { flex: 1; line-height: 1.5; text-align: left; }
+    .rule-item .rule-action { font-weight: bold; color: #222; }
+    .rule-item .rule-comment { color: #555; font-size: 0.92rem; margin-top: 6px; }
+    .check-guide { text-align: center; color: #888; font-size: 0.9rem; margin: 14px 0 4px; }
+    .btn-next:disabled { background: #ccc !important; cursor: not-allowed; }
     .rules-box h3 {
       margin-top: 0; color: #d32f2f; font-size: 1.1rem; margin-bottom: 15px;
     }
@@ -139,19 +148,75 @@
   </div>
 
   <div class="action-area" id="action-area">
-    <button class="btn-next" onclick="window.location.href='post-survey.html'">사후 설문 진행하기 →</button>
+    <button class="btn-next" id="c2-next-btn" disabled onclick="window.location.href='post-survey.html'">사후 설문 진행하기 →</button>
   </div>
 
   <script>
     const outEl = document.getElementById("out");
     const loadingEl = document.getElementById("loading");
     const rulesArea = document.getElementById("rules-area");
+
+    // 🆕 수칙을 수칙별 체크박스로 렌더링 + 3개 체크 시 다음버튼 활성화
+    function renderRulesWithCheckbox(rulesContent) {
+      const box = document.createElement("div");
+      box.className = "rules-box";
+      box.innerHTML = "<h3>🛡️ 미래의 내가 당부하는 3대 안전수칙</h3>";
+
+      const ruleBlocks = rulesContent.split(/(?=^\s*\d+\.\s)/m).map(s => s.trim()).filter(Boolean);
+
+      ruleBlocks.forEach((block) => {
+        const arrowIdx = block.indexOf("→");
+        let actionPart = block, commentPart = "";
+        if (arrowIdx !== -1) {
+          actionPart = block.slice(0, arrowIdx).replace(/[\n\r]+$/,"").trim();
+          commentPart = block.slice(arrowIdx + 1).replace(/[\n\r]+/g," ").trim();
+        }
+        const item = document.createElement("label");
+        item.className = "rule-item";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        const textWrap = document.createElement("div");
+        textWrap.className = "rule-text";
+        const actEl = document.createElement("div");
+        actEl.className = "rule-action";
+        actEl.textContent = actionPart;
+        textWrap.appendChild(actEl);
+        if (commentPart) {
+          const comEl = document.createElement("div");
+          comEl.className = "rule-comment";
+          comEl.textContent = "→ " + commentPart;
+          textWrap.appendChild(comEl);
+        }
+        cb.addEventListener("change", () => {
+          item.classList.toggle("checked", cb.checked);
+          updateC2NextBtn();
+        });
+        item.appendChild(cb);
+        item.appendChild(textWrap);
+        box.appendChild(item);
+      });
+
+      const guide = document.createElement("div");
+      guide.className = "check-guide";
+      guide.textContent = "위 3가지 안전수칙을 모두 확인하고 체크해주세요.";
+      box.appendChild(guide);
+
+      rulesArea.innerHTML = "";
+      rulesArea.appendChild(box);
+    }
+
+    function updateC2NextBtn() {
+      const boxes = document.querySelectorAll(".rule-item input[type=checkbox]");
+      const allChecked = boxes.length > 0 && Array.from(boxes).every(b => b.checked);
+      const nb = document.getElementById("c2-next-btn");
+      if (nb) nb.disabled = !allChecked;
+    }
     const actionArea = document.getElementById("action-area");
     const toArea = document.getElementById("to-area");
     const fromArea = document.getElementById("from-area");
 
     async function generateLetter() {
-      // choice 화면에서 선택한 값 사용 (Stop/Go). 없으면 Stop 폴백.
+      // 🆕 앞 choice 화면에서 선택한 Stop/Go를 그대로 사용 (자동 생성)
       const branch = localStorage.getItem("branchChoice") || "Stop";
 
       // 초기화
@@ -193,12 +258,7 @@
           const rulesContent = rulesMatch[0].trim();
 
           outEl.innerText = mainContent;
-          rulesArea.innerHTML = `
-            <div class="rules-box">
-              <h3>🛡️ 미래의 내가 당부하는 3대 안전수칙</h3>
-              <div style="line-height:1.8; color:#333;">${rulesContent.replace(/\n/g, '<br>')}</div>
-            </div>
-          `;
+          renderRulesWithCheckbox(rulesContent);
         } else {
           outEl.innerText = fullText;
         }
@@ -215,7 +275,7 @@
       }
     }
 
-    // 페이지 로드 시 자동으로 편지 생성 (choice에서 선택한 Stop/Go 사용)
+    // 🆕 페이지 로드 시 자동으로 편지 생성 (라디오 선택 단계 제거)
     generateLetter();
   </script>
 </body>
