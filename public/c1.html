@@ -47,6 +47,15 @@
       box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-left: 5px solid #007bff; margin-top: 20px;
     }
     .rules-box h3 { margin-top: 0; color: #0056b3; margin-bottom: 15px;}
+    /* 🆕 수칙별 체크박스 */
+    .rule-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px; margin-bottom: 12px;
+      background: #fff; border: 2px solid #e0e0e0; border-radius: 10px; transition: border-color 0.2s, background 0.2s; cursor: pointer; }
+    .rule-item.checked { border-color: #28a745; background: #f0fff4; }
+    .rule-item input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; cursor: pointer; accent-color: #28a745; }
+    .rule-item .rule-text { flex: 1; line-height: 1.5; }
+    .rule-item .rule-text .rule-action { font-weight: bold; color: #222; }
+    .rule-item .rule-text .rule-comment { color: #555; font-size: 0.92rem; margin-top: 6px; }
+    .check-guide { text-align: center; color: #888; font-size: 0.9rem; margin: 14px 0 4px; }
 
     .report-image {
       width: 100%; max-width: 500px; border-radius: 8px; margin-top: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: block; margin-left: auto; margin-right: auto;
@@ -58,6 +67,7 @@
       background: #333; color: #fff; border: none; padding: 14px 24px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: background 0.2s;
     }
     .next-btn:hover { background: #555; }
+    .next-btn:disabled { background: #ccc; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -85,7 +95,7 @@
     </div>
 
     <div class="next-btn-container" id="next-btn" style="display: none;">
-      <button class="next-btn" onclick="window.location.href='/post-survey.html'">사후 설문 작성하기 ➔</button>
+      <button class="next-btn" id="c1-next-btn" disabled onclick="window.location.href='/post-survey.html'">사후 설문 작성하기 ➔</button>
     </div>
   </div>
 
@@ -159,13 +169,70 @@
           document.getElementById("image-wrapper").appendChild(img);
         }
 
-        // ✅ 3. 이미지 아래에 안전수칙 삽입
+        // ✅ 3. 이미지 아래에 안전수칙 삽입 (🆕 수칙별 체크박스)
         if (parts.length > 1) {
-          const rulesPart = parts[1].trim().replace(/\n/g, "<br>");
+          const rulesPart = parts[1].trim();
           const rulesDiv = document.createElement("div");
           rulesDiv.className = "rules-box";
-          rulesDiv.innerHTML = "<h3>🛡️ 예방을 위한 3대 안전수칙</h3>" + rulesPart;
+          rulesDiv.innerHTML = "<h3>🛡️ 예방을 위한 3대 안전수칙</h3>";
+
+          // 수칙 텍스트를 '1.' '2.' '3.' 기준으로 분리
+          // 형식 예: "1. 행동\n   → 코멘트\n\n2. 행동\n   → 코멘트 ..."
+          const ruleBlocks = rulesPart.split(/(?=^\s*\d+\.\s)/m).map(s => s.trim()).filter(Boolean);
+
+          ruleBlocks.forEach((block, idx) => {
+            // 행동(번호 줄) / 코멘트(→ 줄) 분리
+            const arrowIdx = block.indexOf("→");
+            let actionPart = block, commentPart = "";
+            if (arrowIdx !== -1) {
+              actionPart = block.slice(0, arrowIdx).replace(/[\n\r]+$/,"").trim();
+              commentPart = block.slice(arrowIdx + 1).replace(/[\n\r]+/g," ").trim();
+            }
+
+            const item = document.createElement("label");
+            item.className = "rule-item";
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.dataset.ruleIdx = idx;
+
+            const textWrap = document.createElement("div");
+            textWrap.className = "rule-text";
+            const actEl = document.createElement("div");
+            actEl.className = "rule-action";
+            actEl.textContent = actionPart;
+            textWrap.appendChild(actEl);
+            if (commentPart) {
+              const comEl = document.createElement("div");
+              comEl.className = "rule-comment";
+              comEl.textContent = "→ " + commentPart;
+              textWrap.appendChild(comEl);
+            }
+
+            cb.addEventListener("change", () => {
+              item.classList.toggle("checked", cb.checked);
+              updateNextBtnState();
+            });
+
+            item.appendChild(cb);
+            item.appendChild(textWrap);
+            rulesDiv.appendChild(item);
+          });
+
+          // 안내 문구
+          const guide = document.createElement("div");
+          guide.className = "check-guide";
+          guide.textContent = "위 3가지 안전수칙을 모두 확인하고 체크해주세요.";
+          rulesDiv.appendChild(guide);
+
           document.getElementById("rules-container").appendChild(rulesDiv);
+        }
+
+        // 🆕 모든 수칙 체크 시에만 다음 버튼 활성화
+        function updateNextBtnState() {
+          const boxes = document.querySelectorAll(".rule-item input[type=checkbox]");
+          const allChecked = boxes.length > 0 && Array.from(boxes).every(b => b.checked);
+          const nb = document.getElementById("c1-next-btn");
+          if (nb) nb.disabled = !allChecked;
         }
 
       } catch (e) {

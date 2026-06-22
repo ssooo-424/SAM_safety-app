@@ -8,10 +8,12 @@
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 require("dotenv").config();
-const { 
-  buildC2Prompt, 
-  buildC3System, 
-  buildChoiceContextPrompt 
+const {
+  buildC2Prompt,
+  buildC3System,
+  buildChoiceContextPrompt,
+  generateSafetyRules,
+  buildRulesBubbles
 } = require("./prompts");
 
 let _client = null;
@@ -39,19 +41,33 @@ async function generateCore({ condition, payload, scenarioId, branch, messages }
     let apiMessages = [];
     let isJsonMode = false;
 
-    // 참고: C1(사고사례 보고서)은 server.js의 라우트에서 직접 처리됨.
-    //       (실제 KOSHA 사례 매칭 + 페르소나 안전수칙) → 여기서는 C2/C3만 처리.
     if (condition === "C2") {
       const prompt = buildC2Prompt(rootData, scenarioId, branch || "Stop");
       apiMessages = [{ role: "user", content: prompt }];
     } 
-    else if (condition === "C3") {
+    let c3Stage = 0;        // Stage 6 후처리에서 쓰기 위해 바깥 스코프에 보관
+    let c3Rules = null;     // 강제 결합용 수칙
+    let c3Meta = null;      // 강제 결합용 연결 말풍선 정보
+    if (condition === "C3") {
       // 🔧 stage 계산: 사용자(user) 메시지 개수 기반
       // 봇이 말풍선을 '|||'로 나눠 여러 메시지로 저장돼도 정확하게 계산됨
       const userTurnCount = (messages || []).filter(m => m.role === "user").length;
       const stage = Math.min(6, 1 + userTurnCount);
+      c3Stage = stage;
       
       console.log(`   [Stage 계산] user 메시지 ${userTurnCount}개 → Stage ${stage}`);
+      
+      // Stage 6에서 강제 결합할 수칙 + 연결 말풍선 정보 미리 보관 (GPT가 빠뜨려도 코드가 붙임)
+      if (stage >= 6) {
+        const _i = rootData.incident || {};
+        const _p = rootData.profile || rootData.userInfo || {};
+        c3Rules = generateSafetyRules(_i.triggers, _p.profileCode || "", _i.riskType);
+        c3Meta = {
+          branch: branch || "Stop",
+          name: _p.name || "OO",
+          workContent: _i.processContent || _i.detailProcess || _i.majorProcess || "현장"
+        };
+      }
       
       const sysInstruction = buildC3System(rootData, scenarioId, branch || "Stop", stage);
       
@@ -67,6 +83,7 @@ async function generateCore({ condition, payload, scenarioId, branch, messages }
       model: model,
       messages: apiMessages,
       temperature: 0.7,
+      max_tokens: 1500,   // Stage 6 긴 응답(수칡3개+코멘트) 잘림 방지
     };
 
     if (isJsonMode) {
@@ -74,7 +91,37 @@ async function generateCore({ condition, payload, scenarioId, branch, messages }
     }
 
     const r = await client.chat.completions.create(apiOptions);
-    const output = r.choices?.[0]?.message?.content || "";
+    let output = r.choices?.[0]?.message?.content || "";
+
+    // 🆕 Stage 6 안전수칙 강제 결합 (gpt-4o-mini가 템플릿을 끝까지 안 따르는 문제 보정)
+    if (condition === "C3" && c3Stage >= 6 && c3Rules) {
+      try {
+        const parsed = JSON.parse(output);
+        const bm = parsed.botMessage || "";
+        const rulesBubbles = buildRulesBubbles(c3Rules);
+        // 수칙 행동 첫 구절이 응답에 없으면 = GPT가 수칙을 빠뜨림 → 코드가 결합
+        const firstAction = (c3Rules[0] && c3Rules[0].action) ? c3Rules[0].action.slice(0, 8) : "";
+        if (firstAction && !bm.includes(firstAction)) {
+          console.log("   [Stage 6] GPT가 수칙 누락 → 코드가 강제 결합");
+          const slogan = "마지막으로 이 말을 가슴에 새기고 직접 입력해줘. '무너진 안전은 되돌릴 수 없지만, 지켜낸 안전은 미래를 만듭니다.'";
+          // 🆕 수칙 앞 '연결 말풍선' 2개 (Stop/Go별로 다름) — 흐름이 끊기지 않게
+          const wc = (c3Meta && c3Meta.workContent) || "현장";
+          const nm = (c3Meta && c3Meta.name) || "OO";
+          const isStop = (c3Meta && c3Meta.branch) === "Stop";
+          const bridge = isStop
+            ? `"너는 그런 리더가 될 수 있어, 나는 너 덕분에 살아있다고 말해도 과언이 아니야." ||| "앞으로 ${wc} 작업에서 사고를 막기 위해서 이 3가지 규칙을 꼭 지켜줘."`
+            : `"하지만 3년 전의 ${nm}아, 너에겐 아직 기회가 있어." ||| "앞으로 ${wc} 작업에서 사고를 막기 위해서, 제발 이 3가지만은 목숨 걸고 지켜줘."`;
+          // 기존 botMessage(도입부) + 연결 말풍선 + 수칙 말풍선 + 슬로건 안내
+          parsed.botMessage = `${bm.replace(/\s*\|\|\|\s*$/,"")} ||| ${bridge} ||| ${rulesBubbles} ||| ${slogan}`;
+          if (!parsed.quickReplies || parsed.quickReplies.length === 0) {
+            parsed.quickReplies = ["무너진 안전은 되돌릴 수 없지만, 지켜낸 안전은 미래를 만듭니다."];
+          }
+          output = JSON.stringify(parsed);
+        }
+      } catch (e) {
+        console.warn("   [Stage 6] 수칙 결합 중 파싱 실패, 원본 유지:", e.message);
+      }
+    }
     
     return { text: output, model };
 
@@ -120,96 +167,4 @@ async function chatOnce({ payload, scenarioId, branch, messages }) {
   return { text, stage };
 }
 
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 🆕 안전성향 맞춤 시나리오 재작성
-// 풀에서 가져온 시나리오를, 사용자 안전성향의 약점이
-// "사고 원인"이 되도록 재작성. 사고분류(추락/끼임 등)는 KOSHA 원본 유지.
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-const path = require("path");
-const fs = require("fs");
-
-let _PERSONA_LIB_FOR_SCENARIO = {};
-try {
-  const libPath = path.join(__dirname, "safety_persona_lib.json");
-  _PERSONA_LIB_FOR_SCENARIO = JSON.parse(fs.readFileSync(libPath, "utf8"));
-} catch (e) {
-  console.warn("⚠️ [generate.js] 페르소나 라이브러리 로드 실패:", e.message);
-}
-
-async function rewriteScenariosByPersona({ scenarios, profileCode }) {
-  const persona = _PERSONA_LIB_FOR_SCENARIO[profileCode];
-  if (!persona || !Array.isArray(scenarios) || scenarios.length === 0) {
-    return scenarios;
-  }
-
-  try {
-    const client = await getClient();
-    const model = process.env.OPENAI_MODEL || "gpt-4o-mini";
-
-    // 약점 2축 — 카드마다 다른 축을 건드려 동일 패턴 반복 방지
-    const axes = persona.riskAxes || {};
-    const axisNames = Object.keys(axes);
-    let axesText = "";
-    if (axisNames.length >= 2) {
-      axesText = axisNames.map((name, i) => {
-        const label = name.replace(/_/g, " ");
-        const examples = (axes[name] || []).slice(0, 3).join("\n  - ");
-        return `[\uc57d\uc810 \ucd95 ${String.fromCharCode(65 + i)}: ${label}]\n  - ${examples}`;
-      }).join("\n\n");
-    } else {
-      // riskAxes 없으면 기존 riskBehaviorHints 폴백
-      axesText = "- " + (persona.riskBehaviorHints || []).slice(0, 5).join("\n- ");
-    }
-    const scenarioList = scenarios.map((s, idx) =>
-      `${idx + 1}. [사고분류: ${s.primaryAccident || "기타"}] ${s.scenario}`
-    ).join("\n");
-
-    const prompt = `
-너는 건설안전 시나리오 작가다.
-아래 시나리오들을 "${persona.name}" 성향 작업자의 약점이 '사고의 직접 원인'이 되도록 재작성하라.
-
-[${persona.name}의 핵심 약점]
-${persona.coreWeakness}
-
-[이 성향의 약점은 아래 2개 축으로 나뉜다 (참고용, 직접 인용 금지)]
-${axesText}
-
-[재작성할 시나리오 ${scenarios.length}개]
-${scenarioList}
-
-[재작성 규칙]
-1. 각 시나리오의 [사고분류]는 절대 바꾸지 마라. (추락이면 추락, 끌임이면 끌임 유지)
-2. 사고가 일어나는 '공정·작업 내용'도 유지하라.
-3. 단, 사고로 이어지는 '원인'을 위 성향의 약점이 작동한 결과로 다시 써라.
-4. 3인칭("작업자가")으로 작성하되 2~3문장으로 간결하게.
-5. 성향 코드(${profileCode})나 "약점", "성향" 같은 메타 표현은 시나리오에 쓰지 마라.
-6. 각 시나리오는 [상황]→[성향 약점 작동]→[사고 발생] 흐름으로.
-
-[출력 형식: JSON만, 다른 텍스트 없이]
-{ "scenarios": ["재작성된 시나리오 1", "재작성된 시나리오 2"] }
-`.trim();
-
-    const r = await client.chat.completions.create({
-      model,
-      messages: [{ role: "user", content: prompt }],
-      temperature: 0.7,
-      response_format: { type: "json_object" }
-    });
-
-    const output = r.choices?.[0]?.message?.content || "";
-    const parsed = JSON.parse(output);
-    const rewritten = parsed.scenarios || [];
-
-    return scenarios.map((s, idx) => ({
-      ...s,
-      scenario: rewritten[idx] || s.scenario,
-      personaTailored: !!rewritten[idx],
-      profileCode
-    }));
-  } catch (e) {
-    console.error("❌ [시나리오 재작성 에러]", e.message);
-    return scenarios;
-  }
-}
-
-module.exports = { generateOnce, chatOnce, generateScenarioContext, rewriteScenariosByPersona };
+module.exports = { generateOnce, chatOnce, generateScenarioContext };
