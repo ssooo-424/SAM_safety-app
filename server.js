@@ -45,7 +45,7 @@ app.use("/images", express.static(path.join(__dirname, "data_generated", "extrac
  * 43    : 원본 JSON 백업
  */
 function makeFlatRow(type, timeStr, name, org, scenarioId, dataPayload, participantId) {
-  const row = new Array(49).fill("");
+  const row = new Array(51).fill("");
   row[0] = timeStr;
   row[1] = participantId || "";
   row[2] = name;
@@ -108,6 +108,9 @@ function makeFlatRow(type, timeStr, name, org, scenarioId, dataPayload, particip
 
     for (let j = 1; j <= 6; j++) row[41 + j] = d[`interview_${j}`] || "";
 
+    row[49] = dataPayload.commitSelectedRule || "";
+    row[50] = dataPayload.commitFinalPhrase || "";
+
   } else if (type.includes("2.리포트생성")) {
     row[48] = dataPayload.reportText || "";
   }
@@ -126,7 +129,8 @@ const SHEET_HEADERS = [
   "D1두려움방향", "D1긴장방향", "D1불편방향",
   "D2잔상",
   "인터뷰1", "인터뷰2", "인터뷰3", "인터뷰4", "인터뷰5", "인터뷰6",
-  "원본JSON"
+  "원본JSON",
+  "선택수칙", "다짐문장"
 ];
 
 /** =========================================================

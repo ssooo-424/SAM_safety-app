@@ -41,21 +41,63 @@
       box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-left: 5px solid #d32f2f;
     }
     .report-section h3 { margin-top: 0; color: #d32f2f; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px;}
-    
+
     .rules-box {
       background: #eef2f5; border-radius: 12px; padding: 20px;
       box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-left: 5px solid #007bff; margin-top: 20px;
     }
     .rules-box h3 { margin-top: 0; color: #0056b3; margin-bottom: 15px;}
-    /* 🆕 수칙별 체크박스 */
+
+    /* 1단계 — 확인 체크 (담백한 톤) */
     .rule-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px; margin-bottom: 12px;
       background: #fff; border: 2px solid #e0e0e0; border-radius: 10px; transition: border-color 0.2s, background 0.2s; cursor: pointer; }
     .rule-item.checked { border-color: #28a745; background: #f0fff4; }
     .rule-item input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; cursor: pointer; accent-color: #28a745; }
     .rule-item .rule-text { flex: 1; line-height: 1.5; }
-    .rule-item .rule-text .rule-action { font-weight: bold; color: #222; }
-    .rule-item .rule-text .rule-comment { color: #555; font-size: 0.92rem; margin-top: 6px; }
+    /* 체크 전 회색 → 체크 시 검정 */
+    .rule-item .rule-text .rule-action { font-weight: bold; color: #999; transition: color 0.2s; }
+    .rule-item.checked .rule-text .rule-action { color: #222; }
+    .rule-item .rule-text .rule-comment { color: #888; font-size: 0.92rem; margin-top: 6px; }
+    .rule-item .rule-text .rule-confirm-label { display:block; color:#28a745; font-size:0.85rem; margin-top:8px; font-weight:600; }
     .check-guide { text-align: center; color: #888; font-size: 0.9rem; margin: 14px 0 4px; }
+
+    /* 2단계 — 다짐 선택 (카드 단일선택) */
+    .commit-box { background:#fff; border-radius:12px; padding:22px; margin-top:20px;
+      box-shadow:0 4px 6px rgba(0,0,0,0.05); border-left:5px solid #6c757d; display:none; }
+    .commit-box h3 { margin-top:0; color:#333; margin-bottom:6px; font-size:1.08rem; }
+    .commit-sub { color:#777; font-size:0.92rem; margin-bottom:16px; line-height:1.5; }
+    .commit-card { padding:16px 18px; margin-bottom:12px; border:2px solid #e0e0e0; border-radius:12px;
+      cursor:pointer; transition:border-color 0.15s, background 0.15s, box-shadow 0.15s; background:#fafafa; }
+    .commit-card .cc-action { font-weight:bold; color:#333; line-height:1.5; }
+    .commit-card .cc-comment { color:#888; font-size:0.9rem; margin-top:6px; }
+    .commit-card.selected { box-shadow:0 2px 10px rgba(0,0,0,0.08); }
+    /* Stop = 초록, Go = 경고색 (JS에서 data-branch로 지정) */
+    .commit-card.selected[data-branch="Stop"] { border-color:#28a745; background:#f0fff4; }
+    .commit-card.selected[data-branch="Go"]   { border-color:#e8a300; background:#fff8e6; }
+
+    /* 3단계 — 슬로건 쉐도잉 입력 */
+    .final-box { background:#fff; border-radius:12px; padding:22px; margin-top:20px;
+      box-shadow:0 4px 6px rgba(0,0,0,0.05); border-left:5px solid #6c757d; display:none; }
+    .final-box h3 { margin-top:0; color:#333; margin-bottom:6px; font-size:1.08rem; }
+    .final-sub { color:#777; font-size:0.92rem; margin-bottom:16px; line-height:1.5; }
+    /* 쉐도잉 입력: 뒤에 고스트 레이어 + 투명 input 겹침 */
+    .shadow-wrap { position:relative; width:100%; }
+    .shadow-ghost, .shadow-input {
+      width:100%; box-sizing:border-box; padding:16px 18px; font-size:1.05rem; line-height:1.6;
+      font-family:inherit; border-radius:12px; letter-spacing:0; white-space:pre-wrap; word-break:break-all;
+    }
+    .shadow-ghost {
+      position:absolute; top:0; left:0; margin:0; border:2px solid transparent;
+      color:#c9c9c9; pointer-events:none; z-index:1;
+    }
+    .shadow-ghost .done { color:#111; }
+    .shadow-ghost .wrong { color:#e03131; }
+    .shadow-input {
+      position:relative; z-index:2; background:transparent; border:2px solid #d0d0d0; outline:none;
+      color:transparent; caret-color:#111; resize:none;
+    }
+    .shadow-input:focus { border-color:#333; }
+    .final-done-msg { display:none; color:#28a745; font-weight:600; margin-top:12px; font-size:0.95rem; }
 
     .report-image {
       width: 100%; max-width: 500px; border-radius: 8px; margin-top: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: block; margin-left: auto; margin-right: auto;
@@ -74,7 +116,7 @@
 
   <div class="mobile-frame">
     <header>사고 사례 분석 리포트 (C1)</header>
-    
+
     <div id="content-box">
       <div id="c1-warning-box" style="display: none; padding: 18px 20px; border-radius: 12px; margin-bottom: 20px; font-weight: bold; font-size: 1.05rem; line-height: 1.6; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05);"></div>
 
@@ -89,29 +131,56 @@
           <div id="report-text" style="line-height: 1.6; color: #333;"></div>
           <div id="image-wrapper"></div>
         </div>
-        
+
+        <!-- 1단계: 수칙 확인 체크 -->
         <div id="rules-container"></div>
+
+        <!-- 2단계: 다짐 선택 -->
+        <div class="commit-box" id="commit-box">
+          <h3>✍️ 지키겠다는 다짐</h3>
+          <div class="commit-sub">이 중에서, 내가 가장 자신 있게 <b>지킬 수 있는</b> 하나를 골라주세요.</div>
+          <div id="commit-cards"></div>
+        </div>
+
+        <!-- 3단계: 슬로건 쉐도잉 입력 -->
+        <div class="final-box" id="final-box">
+          <h3>🖊️ 마지막으로, 아래 문장을 직접 입력해주세요</h3>
+          <div class="final-sub">한 글자씩 따라 적으며 오늘의 다짐을 마음에 새겨보세요.</div>
+          <div class="shadow-wrap">
+            <div class="shadow-ghost" id="shadow-ghost"></div>
+            <textarea class="shadow-input" id="shadow-input" rows="2" autocomplete="off" spellcheck="false"></textarea>
+          </div>
+          <div class="final-done-msg" id="final-done-msg">✅ 다짐을 새겼습니다. 아래 버튼으로 진행해주세요.</div>
+        </div>
       </div>
     </div>
 
     <div class="next-btn-container" id="next-btn" style="display: none;">
-      <button class="next-btn" id="c1-next-btn" disabled onclick="window.location.href='/post-survey.html'">사후 설문 작성하기 ➔</button>
+      <button class="next-btn" id="c1-next-btn" disabled onclick="goNext()">사후 설문 작성하기 ➔</button>
     </div>
   </div>
 
   <script>
+    /* ============================================================
+       확약 3단계 공통 설정
+       - COMMIT_MODE 하나만 "V2"로 바꾸면 자유 다짐 입력으로 전환.
+       ============================================================ */
+    const COMMIT_MODE = "V1"; // "V1" = 고정 슬로건 따라쓰기 / "V2" = 자유 다짐 입력
+    const TARGET_PHRASE = "무너진 안전은 되돌릴 수 없지만, 지켜낸 안전은 미래를 만듭니다.";
+    const V2_MIN_LEN = 10;
+
+    const branch = localStorage.getItem("branchChoice") || "Go";
+    let ruleActions = []; // 2단계 카드에 쓸 수칙 행동 텍스트 배열
+
     document.addEventListener("DOMContentLoaded", async () => {
-      // 1. 로컬스토리지에서 최근 설문 데이터(preSurveyResult) 불러오기
       const raw = localStorage.getItem("preSurveyResult");
       if (!raw) {
         alert("저장된 설문 데이터가 없습니다. 처음으로 돌아갑니다.");
         window.location.href = "/";
         return;
       }
-
       const survey = JSON.parse(raw);
 
-      // 2. 서버에 C1 생성 요청 보내기
       try {
         const res = await fetch("/api/generate", {
           method: "POST",
@@ -126,68 +195,59 @@
         const data = await res.json();
         if (!data.ok) throw new Error(data.error);
 
-        // 로딩 숨기고 결과 영역 표시
         document.getElementById("loader-container").style.display = "none";
         document.getElementById("report-container").style.display = "block";
         document.getElementById("next-btn").style.display = "block";
 
-        // ✅ 초이스 페이지에서 뭘 선택했는지 확인하여 경고 문구 띄우기
-        const branch = localStorage.getItem("branchChoice") || "Go";
+        // 경고/안도 문구
         const warningBox = document.getElementById("c1-warning-box");
         if (warningBox) {
           if (branch === "Go" || branch === "Proceed") {
-            // 강행을 선택했을 때 (교수님 요청 문구)
             warningBox.innerHTML = "⚠️ 당신이 해당 위험상황을 인지했음에도 불구하고<br><span style='color: #d32f2f;'>작업을 강행했을 때 발생할 수 있는 사고 사례</span>에 대한 정보입니다.";
-            warningBox.style.backgroundColor = "#fff3cd"; // 노란색 경고 배경
+            warningBox.style.backgroundColor = "#fff3cd";
             warningBox.style.color = "#856404";
             warningBox.style.border = "1px solid #ffeeba";
             warningBox.style.display = "block";
           } else {
-            // 멈춤을 선택했을 때 (안도감을 주는 문구 추가)
             warningBox.innerHTML = "✅ 당신은 작업을 멈추어 안전을 지켜냈습니다.<br>하지만 만약 <span style='color: #d32f2f;'>무시하고 강행했다면</span> 아래와 같은 사고가 발생할 수 있었습니다.";
-            warningBox.style.backgroundColor = "#d4edda"; // 초록색 안도 배경
+            warningBox.style.backgroundColor = "#d4edda";
             warningBox.style.color = "#155724";
             warningBox.style.border = "1px solid #c3e6cb";
             warningBox.style.display = "block";
           }
         }
 
-        // ✅ 1. ===안전수칙=== 을 기준으로 텍스트 쪼개기
+        // 보고서 / 수칙 분리
         const parts = data.text.split("===안전수칙===");
         const reportPart = parts[0].trim().replace(/\n/g, "<br>");
-        
-        // 상단 보고서 삽입
         document.getElementById("report-text").innerHTML = reportPart;
 
-        // ✅ 2. 이미지 삽입
         if (data.imagePath) {
           const img = document.createElement("img");
-          img.src = encodeURI(data.imagePath); 
+          img.src = encodeURI(data.imagePath);
           img.className = "report-image";
           img.alt = "사고 현장 참고 이미지";
           img.onerror = function() { this.style.display = "none"; };
           document.getElementById("image-wrapper").appendChild(img);
         }
 
-        // ✅ 3. 이미지 아래에 안전수칙 삽입 (🆕 수칙별 체크박스)
+        // 1단계: 수칙 체크박스
         if (parts.length > 1) {
           const rulesPart = parts[1].trim();
           const rulesDiv = document.createElement("div");
           rulesDiv.className = "rules-box";
           rulesDiv.innerHTML = "<h3>🛡️ 예방을 위한 3대 안전수칙</h3>";
 
-          // 수칙 텍스트를 '1.' '2.' '3.' 기준으로 분리
-          // 형식 예: "1. 행동\n   → 코멘트\n\n2. 행동\n   → 코멘트 ..."
           const ruleBlocks = rulesPart.split(/(?=^\s*\d+\.\s)/m).map(s => s.trim()).filter(Boolean);
 
           ruleBlocks.forEach((block, idx) => {
-            // 행동(번호 줄) / 코멘트(→ 줄) 분리
             const arrowIdx = block.indexOf("→");
             let actionPart = block, commentPart = "";
             if (arrowIdx !== -1) {
               actionPart = block.slice(0, arrowIdx).replace(/[\n\r]+$/,"").trim();
               commentPart = block.slice(arrowIdx + 1).replace(/[\n\r]+/g," ").trim();
             }
+            ruleActions.push({ action: actionPart, comment: commentPart });
 
             const item = document.createElement("label");
             item.className = "rule-item";
@@ -207,10 +267,14 @@
               comEl.textContent = "→ " + commentPart;
               textWrap.appendChild(comEl);
             }
+            const confirmLabel = document.createElement("span");
+            confirmLabel.className = "rule-confirm-label";
+            confirmLabel.textContent = "이 수칙, 현장에서 실천할 수 있다";
+            textWrap.appendChild(confirmLabel);
 
             cb.addEventListener("change", () => {
               item.classList.toggle("checked", cb.checked);
-              updateNextBtnState();
+              onStep1Change();
             });
 
             item.appendChild(cb);
@@ -218,7 +282,6 @@
             rulesDiv.appendChild(item);
           });
 
-          // 안내 문구
           const guide = document.createElement("div");
           guide.className = "check-guide";
           guide.textContent = "위 3가지 안전수칙을 모두 확인하고 체크해주세요.";
@@ -227,19 +290,144 @@
           document.getElementById("rules-container").appendChild(rulesDiv);
         }
 
-        // 🆕 모든 수칙 체크 시에만 다음 버튼 활성화
-        function updateNextBtnState() {
-          const boxes = document.querySelectorAll(".rule-item input[type=checkbox]");
-          const allChecked = boxes.length > 0 && Array.from(boxes).every(b => b.checked);
-          const nb = document.getElementById("c1-next-btn");
-          if (nb) nb.disabled = !allChecked;
-        }
-
       } catch (e) {
         console.error(e);
         document.getElementById("loader-container").innerHTML = "<span style='color:red;'>⚠️ 리포트 생성 중 오류가 발생했습니다.</span>";
       }
     });
+
+    /* ---------- 1단계 완료 → 2단계 열기 ---------- */
+    function onStep1Change() {
+      const boxes = document.querySelectorAll(".rule-item input[type=checkbox]");
+      const allChecked = boxes.length > 0 && Array.from(boxes).every(b => b.checked);
+      if (allChecked) buildStep2();
+    }
+
+    let step2Built = false;
+    function buildStep2() {
+      if (step2Built) return;
+      step2Built = true;
+
+      const box = document.getElementById("commit-box");
+      const cardsWrap = document.getElementById("commit-cards");
+      cardsWrap.innerHTML = "";
+
+      ruleActions.forEach((r, idx) => {
+        const card = document.createElement("div");
+        card.className = "commit-card";
+        card.dataset.branch = branch === "Stop" ? "Stop" : "Go";
+        card.dataset.idx = idx;
+
+        const act = document.createElement("div");
+        act.className = "cc-action";
+        act.textContent = r.action;
+        card.appendChild(act);
+        if (r.comment) {
+          const com = document.createElement("div");
+          com.className = "cc-comment";
+          com.textContent = "→ " + r.comment;
+          card.appendChild(com);
+        }
+
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".commit-card").forEach(c => c.classList.remove("selected"));
+          card.classList.add("selected");
+          localStorage.setItem("commitSelectedRule", r.action);
+          buildStep3();
+        });
+
+        cardsWrap.appendChild(card);
+      });
+
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    /* ---------- 2단계 선택 → 3단계 열기 ---------- */
+    let step3Built = false;
+    function buildStep3() {
+      if (step3Built) return;
+      step3Built = true;
+
+      const box = document.getElementById("final-box");
+      const ghost = document.getElementById("shadow-ghost");
+      const input = document.getElementById("shadow-input");
+      const doneMsg = document.getElementById("final-done-msg");
+
+      if (COMMIT_MODE === "V2") {
+        // 자유 다짐 입력 모드
+        box.querySelector("h3").textContent = "🖊️ 3년 후의 나에게, 내가 지킬 안전을 한 문장으로";
+        box.querySelector(".final-sub").textContent = "안전 전체를 향한 나만의 다짐을 자유롭게 적어주세요.";
+        ghost.style.display = "none";
+        input.style.color = "#111";
+        input.placeholder = "예: 나는 매일 작업 전 안전을 먼저 확인하겠다.";
+        input.addEventListener("input", () => {
+          const v = input.value.trim();
+          const ok = v.length >= V2_MIN_LEN;
+          if (ok) localStorage.setItem("commitFinalPhrase", v);
+          setFinalDone(ok);
+        });
+      } else {
+        // V1: 고정 슬로건 쉐도잉 입력
+        renderGhost("");
+        input.addEventListener("input", () => {
+          const typed = input.value;
+          renderGhost(typed);
+          const ok = normalize(typed) === normalize(TARGET_PHRASE);
+          if (ok) localStorage.setItem("commitFinalPhrase", TARGET_PHRASE);
+          setFinalDone(ok);
+        });
+      }
+
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // 공백 무시 비교
+    function normalize(s) { return (s || "").replace(/\s+/g, ""); }
+
+    // 쉐도잉 고스트 렌더링: 앞에서부터 일치=검정, 틀린 지점부터=빨강, 나머지=회색
+    function renderGhost(typed) {
+      const ghost = document.getElementById("shadow-ghost");
+      const target = TARGET_PHRASE;
+      let html = "";
+      let matchedLen = 0;
+      // 앞에서부터 얼마나 정확히 일치하는지
+      while (matchedLen < typed.length && matchedLen < target.length &&
+             typed[matchedLen] === target[matchedLen]) {
+        matchedLen++;
+      }
+      const doneText = target.slice(0, matchedLen);
+      // 사용자가 틀리게 친 글자 수(일치 지점 이후 입력분)
+      const wrongCount = typed.length - matchedLen;
+      let wrongText = "", restText = "";
+      if (wrongCount > 0) {
+        // 틀린 만큼 목표 문구의 해당 구간을 빨강으로 표시
+        wrongText = target.slice(matchedLen, matchedLen + wrongCount);
+        restText = target.slice(matchedLen + wrongCount);
+      } else {
+        restText = target.slice(matchedLen);
+      }
+      html = `<span class="done">${escapeHtml(doneText)}</span>` +
+             `<span class="wrong">${escapeHtml(wrongText)}</span>` +
+             `<span>${escapeHtml(restText)}</span>`;
+      ghost.innerHTML = html;
+    }
+
+    function escapeHtml(s) {
+      return (s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    function setFinalDone(ok) {
+      const doneMsg = document.getElementById("final-done-msg");
+      doneMsg.style.display = ok ? "block" : "none";
+      const nb = document.getElementById("c1-next-btn");
+      if (nb) nb.disabled = !ok;
+    }
+
+    function goNext() {
+      window.location.href = "/post-survey.html";
+    }
   </script>
 </body>
 </html>

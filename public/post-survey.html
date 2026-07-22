@@ -338,6 +338,8 @@
         name, org, participantId,
         surveyType: "POST_SURVEY",
         data: answers,
+        commitSelectedRule: localStorage.getItem("commitSelectedRule") || "",
+        commitFinalPhrase: localStorage.getItem("commitFinalPhrase") || "",
         timestamp: new Date().toISOString()
       };
 

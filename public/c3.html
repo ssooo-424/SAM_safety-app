@@ -10,13 +10,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       display: flex; justify-content: center; height: 100vh; overflow: hidden;
     }
-    
+
     .mobile-frame {
       width: 100%; max-width: 900px; background: #f2f4f7;
       display: flex; flex-direction: column; position: relative;
       box-shadow: 0 0 20px rgba(0,0,0,0.1);
     }
-    
+
     header {
       background: #fff; padding: 16px; text-align: center; font-weight: bold;
       font-size: 1.1rem; border-bottom: 1px solid #ddd; flex-shrink: 0; z-index: 10;
@@ -25,7 +25,7 @@
       flex: 1; overflow-y: auto; padding: 20px 24px;
       display: flex; flex-direction: column; gap: 12px;
     }
-    
+
     .bubble {
       max-width: 70%; padding: 14px 18px; border-radius: 18px;
       font-size: 1rem; line-height: 1.5; word-wrap: break-word;
@@ -33,7 +33,7 @@
     }
     .bubble.bot { background: #fff; border: 1px solid #e0e0e0; align-self: flex-start; border-bottom-left-radius: 4px; }
     .bubble.user { background: #ffeb3b; color: #333; align-self: flex-end; border-bottom-right-radius: 4px; }
-    
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -60,18 +60,56 @@
     }
     .quick-reply-btn:hover { background: #e2e6ea; }
     .quick-reply-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    /* 🆕 수칙 확인 체크박스 */
+
+    /* 1단계 — 수칙 확인 체크 */
     .rule-check-wrap { background:#fff; padding:16px 20px; border-top:1px solid #ddd; }
     .rule-check-title { font-weight:bold; color:#0056b3; margin-bottom:12px; font-size:0.98rem; text-align:center; }
     .rule-check-item { display:flex; align-items:flex-start; gap:10px; padding:12px; margin-bottom:10px;
       background:#f8f9fa; border:2px solid #e0e0e0; border-radius:10px; cursor:pointer; }
     .rule-check-item.checked { border-color:#28a745; background:#f0fff4; }
     .rule-check-item input { width:20px; height:20px; margin-top:2px; flex-shrink:0; accent-color:#28a745; cursor:pointer; }
-    .rule-check-item .t { flex:1; line-height:1.45; font-size:0.95rem; color:#333; }
+    /* 체크 전 회색 → 체크 시 검정 */
+    .rule-check-item .t { flex:1; line-height:1.45; font-size:0.95rem; color:#aaa; transition:color 0.2s; }
+    .rule-check-item.checked .t { color:#333; }
     .rule-confirm-btn { width:100%; padding:14px; border:none; border-radius:20px; background:#ccc; color:#fff;
       font-size:1rem; font-weight:bold; cursor:not-allowed; margin-top:4px; }
     .rule-confirm-btn.active { background:#28a745; cursor:pointer; }
-    
+
+    /* 2단계 — 다짐 선택 (카드 단일선택) */
+    .commit-wrap { background:#fff; padding:16px 20px; border-top:1px solid #ddd; }
+    .commit-title { font-weight:bold; color:#333; margin-bottom:4px; font-size:0.98rem; text-align:center; }
+    .commit-sub { color:#777; font-size:0.85rem; text-align:center; margin-bottom:12px; line-height:1.4; }
+    .commit-card { padding:14px 16px; margin-bottom:10px; border:2px solid #e0e0e0; border-radius:12px;
+      cursor:pointer; transition:border-color .15s, background .15s, box-shadow .15s; background:#f8f9fa; }
+    .commit-card .cca { font-weight:600; color:#333; line-height:1.45; font-size:0.95rem; }
+    .commit-card.selected { box-shadow:0 2px 10px rgba(0,0,0,0.08); }
+    .commit-card.selected[data-branch="Stop"] { border-color:#28a745; background:#f0fff4; }
+    .commit-card.selected[data-branch="Go"]   { border-color:#e8a300; background:#fff8e6; }
+
+    /* 3단계 — 슬로건 쉐도잉 입력 */
+    .final-wrap { background:#fff; padding:16px 20px; border-top:1px solid #ddd; }
+    .final-title { font-weight:bold; color:#333; margin-bottom:4px; font-size:0.98rem; text-align:center; }
+    .final-sub { color:#777; font-size:0.85rem; text-align:center; margin-bottom:12px; line-height:1.4; }
+    .shadow-wrap { position:relative; width:100%; }
+    .shadow-ghost, .shadow-input {
+      width:100%; box-sizing:border-box; padding:14px 16px; font-size:1rem; line-height:1.55;
+      font-family:inherit; border-radius:14px; white-space:pre-wrap; word-break:break-all;
+    }
+    .shadow-ghost {
+      position:absolute; top:0; left:0; margin:0; border:2px solid transparent;
+      color:#c9c9c9; pointer-events:none; z-index:1;
+    }
+    .shadow-ghost .done { color:#111; }
+    .shadow-ghost .wrong { color:#e03131; }
+    .shadow-input {
+      position:relative; z-index:2; background:transparent; border:2px solid #ccc; outline:none;
+      color:transparent; caret-color:#111; resize:none;
+    }
+    .shadow-input:focus { border-color:#333; }
+    .final-done-btn { width:100%; padding:14px; border:none; border-radius:20px; background:#ccc; color:#fff;
+      font-size:1rem; font-weight:bold; cursor:not-allowed; margin-top:12px; }
+    .final-done-btn.active { background:#333; cursor:pointer; }
+
     .chat-input-container {
       display: none;
       background: #fff;
@@ -88,9 +126,7 @@
       font-size: 1rem;
       outline: none;
     }
-    #chat-input::placeholder {
-      color: #adb5bd;
-    }
+    #chat-input::placeholder { color: #adb5bd; }
     #send-btn {
       background: #333;
       color: #fff;
@@ -125,9 +161,9 @@
 <body>
   <div class="mobile-frame">
     <header>미래의 나와 대화중...</header>
-    
+
     <div id="chat-box"></div>
-    
+
     <div class="typing-indicator" id="typing">
       <span></span><span></span><span></span>
     </div>
@@ -141,10 +177,17 @@
   </div>
 
   <script>
+    /* ============================================================
+       확약 3단계 공통 설정 (C1/C2/C3 동일)
+       - COMMIT_MODE 하나만 "V2"로 바꾸면 자유 다짐 입력으로 전환.
+       ============================================================ */
+    const COMMIT_MODE = "V1"; // "V1" = 고정 슬로건 따라쓰기 / "V2" = 자유 다짐 입력
+    const V2_MIN_LEN = 10;
+
     const chatBox = document.getElementById("chat-box");
     const typingEl = document.getElementById("typing");
     const quickRepliesBox = document.getElementById("quick-replies-box");
-    
+
     const chatInputContainer = document.getElementById("chat-input-container");
     const chatInput = document.getElementById("chat-input");
     const sendBtn = document.getElementById("send-btn");
@@ -154,9 +197,10 @@
     let payload = null;
     let scenarioId = null;
     let messages = [];
-    
-    // 🆕 서버가 알려주는 현재 stage (1~6)
     let currentStage = 1;
+
+    // 확약 단계에서 수집/선택한 값
+    let collectedRules = [];   // 채팅에서 파싱한 수칙 텍스트 배열
 
     let branch = localStorage.getItem("branchChoice") || new URLSearchParams(window.location.search).get("branch") || "Stop";
 
@@ -194,7 +238,9 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            name, org, scenarioId, branch, messages
+            name, org, scenarioId, branch, messages,
+            commitSelectedRule: localStorage.getItem("commitSelectedRule") || "",
+            commitFinalPhrase: localStorage.getItem("commitFinalPhrase") || ""
           })
         }).then(r => r.json()).then(d => {
           if (d.ok) console.log("✅ 대화 로그 저장 완료:", d.filename);
@@ -204,11 +250,11 @@
 
       setTimeout(() => {
         appendBubble("수고하셨습니다. 모든 시뮬레이션 대화가 안전하게 종료되었습니다.", "bot");
-        
+
         setTimeout(() => {
-          quickRepliesBox.innerHTML = ""; 
+          quickRepliesBox.innerHTML = "";
           quickRepliesBox.style.display = "flex";
-          
+
           const nextBtn = document.createElement("button");
           nextBtn.className = "quick-reply-btn";
           nextBtn.style.backgroundColor = "#333";
@@ -219,7 +265,7 @@
           nextBtn.onclick = () => {
             window.location.href = "/post-survey.html";
           };
-          
+
           quickRepliesBox.appendChild(nextBtn);
           chatBox.scrollTop = chatBox.scrollHeight;
         }, 800);
@@ -227,8 +273,8 @@
     }
 
     async function requestBotReply() {
-      showLoading(); 
-      
+      showLoading();
+
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -236,11 +282,10 @@
           body: JSON.stringify({ payload, scenarioId, branch, messages })
         });
         const data = await res.json();
-        hideLoading(); 
+        hideLoading();
 
         if (!data.ok) throw new Error(data.error || "서버 통신 오류");
 
-        // 🆕 서버가 보낸 stage 저장 (없으면 기존 값 유지)
         if (typeof data.stage === "number") {
           currentStage = data.stage;
           console.log(`[Stage] 현재 단계: ${currentStage}`);
@@ -250,7 +295,7 @@
         if (!rawText) throw new Error("서버에서 빈 응답이 왔습니다.");
 
         const cleanText = String(rawText).replace(/```json/gi, "").replace(/```/g, "").trim();
-        
+
         let parsedReply;
         try {
           parsedReply = JSON.parse(cleanText);
@@ -258,7 +303,7 @@
           console.error("🚨 JSON 파싱 에러 발생! 원본 데이터:", rawText);
           throw new Error("AI가 올바르지 않은 형식으로 대답했습니다.");
         }
-        
+
         const botText = parsedReply.botMessage;
         const quickReplies = parsedReply.quickReplies || [];
 
@@ -266,11 +311,11 @@
         for (const part of parts) {
           const text = part.trim();
           if (text) {
-            showLoading(); 
+            showLoading();
             const typingDelay = Math.min(2500, Math.max(600, text.length * 40));
             await new Promise(r => setTimeout(r, typingDelay));
-            hideLoading(); 
-            appendBubble(text, "bot"); 
+            hideLoading();
+            appendBubble(text, "bot");
           }
         }
 
@@ -284,10 +329,8 @@
       }
     }
 
-    // 🆕 stage 기반 입력 모드 결정
-    // 🆕 수칙 확인 체크박스 표시 (Stage 6, 슬로건 입력 전)
+    /* ===== 1단계: 수칙 확인 체크 ===== */
     function showRuleCheckboxes() {
-      // 봇 메시지 전체에서 수칙 말풍선 수집: "첫째," "둘째," "셋째,"로 시작하는 것
       const ruleTexts = [];
       for (const m of messages) {
         if (m.role !== "assistant") continue;
@@ -299,15 +342,13 @@
           }
         }
       }
-      // 혹시 못 찾으면(형식 변동) 슬로건 입력으로 폴백
+      // 못 찾으면 바로 3단계(슬로건)로 폴백
       if (ruleTexts.length === 0) {
-        window.__rulesConfirmed = true;
-        quickRepliesBox.style.display = "none";
-        chatInputContainer.style.display = "flex";
-        chatInput.placeholder = TARGET_PHRASE;
-        chatInput.focus();
+        collectedRules = [];
+        showFinalInput();
         return;
       }
+      collectedRules = ruleTexts.slice();
 
       quickRepliesBox.style.display = "block";
       chatInputContainer.style.display = "none";
@@ -320,7 +361,7 @@
       title.textContent = "✅ 아래 안전수칙을 모두 확인하고 체크해주세요";
       wrap.appendChild(title);
 
-      ruleTexts.forEach((rt, idx) => {
+      ruleTexts.forEach((rt) => {
         const item = document.createElement("label");
         item.className = "rule-check-item";
         const cb = document.createElement("input");
@@ -341,15 +382,10 @@
 
       const confirmBtn = document.createElement("button");
       confirmBtn.className = "rule-confirm-btn";
-      confirmBtn.textContent = "다짐 완료, 마지막 문구 입력하기 →";
+      confirmBtn.textContent = "확인 완료, 다짐 고르기 →";
       confirmBtn.addEventListener("click", () => {
         if (!confirmBtn.classList.contains("active")) return;
-        window.__rulesConfirmed = true;
-        quickRepliesBox.style.display = "none";
-        quickRepliesBox.innerHTML = "";
-        chatInputContainer.style.display = "flex";
-        chatInput.placeholder = TARGET_PHRASE;
-        chatInput.focus();
+        showCommitCards();
       });
       wrap.appendChild(confirmBtn);
 
@@ -357,28 +393,152 @@
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
+    /* ===== 2단계: 다짐 선택 (카드 단일선택) ===== */
+    function showCommitCards() {
+      quickRepliesBox.style.display = "block";
+      chatInputContainer.style.display = "none";
+      quickRepliesBox.innerHTML = "";
+
+      const wrap = document.createElement("div");
+      wrap.className = "commit-wrap";
+      const title = document.createElement("div");
+      title.className = "commit-title";
+      title.textContent = "✍️ 지키겠다는 다짐";
+      wrap.appendChild(title);
+      const sub = document.createElement("div");
+      sub.className = "commit-sub";
+      sub.innerHTML = "이 중에서, 내가 가장 자신 있게 <b>지킬 수 있는</b> 하나를 골라주세요.";
+      wrap.appendChild(sub);
+
+      collectedRules.forEach((rt) => {
+        const card = document.createElement("div");
+        card.className = "commit-card";
+        card.dataset.branch = branch === "Stop" ? "Stop" : "Go";
+        card.innerHTML = `<div class="cca">${escapeHtml(rt)}</div>`;
+        card.addEventListener("click", () => {
+          wrap.querySelectorAll(".commit-card").forEach(c => c.classList.remove("selected"));
+          card.classList.add("selected");
+          localStorage.setItem("commitSelectedRule", rt);
+          setTimeout(showFinalInput, 250);
+        });
+        wrap.appendChild(card);
+      });
+
+      quickRepliesBox.appendChild(wrap);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    /* ===== 3단계: 슬로건 쉐도잉 입력 ===== */
+    function showFinalInput() {
+      quickRepliesBox.style.display = "block";
+      chatInputContainer.style.display = "none";
+      quickRepliesBox.innerHTML = "";
+
+      const wrap = document.createElement("div");
+      wrap.className = "final-wrap";
+
+      const title = document.createElement("div");
+      title.className = "final-title";
+      const sub = document.createElement("div");
+      sub.className = "final-sub";
+
+      const sw = document.createElement("div");
+      sw.className = "shadow-wrap";
+      const ghost = document.createElement("div");
+      ghost.className = "shadow-ghost";
+      const input = document.createElement("textarea");
+      input.className = "shadow-input";
+      input.rows = 2;
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      sw.appendChild(ghost);
+      sw.appendChild(input);
+
+      const doneBtn = document.createElement("button");
+      doneBtn.className = "final-done-btn";
+      doneBtn.textContent = "완료";
+
+      if (COMMIT_MODE === "V2") {
+        title.textContent = "🖊️ 3년 후의 나에게, 내가 지킬 안전을 한 문장으로";
+        sub.textContent = "안전 전체를 향한 나만의 다짐을 자유롭게 적어주세요.";
+        ghost.style.display = "none";
+        input.style.color = "#111";
+        input.placeholder = "예: 나는 매일 작업 전 안전을 먼저 확인하겠다.";
+        input.addEventListener("input", () => {
+          const v = input.value.trim();
+          const ok = v.length >= V2_MIN_LEN;
+          if (ok) localStorage.setItem("commitFinalPhrase", v);
+          doneBtn.classList.toggle("active", ok);
+        });
+      } else {
+        title.textContent = "🖊️ 마지막으로, 아래 문장을 직접 입력해주세요";
+        sub.textContent = "한 글자씩 따라 적으며 오늘의 다짐을 마음에 새겨보세요.";
+        renderGhost(ghost, "");
+        input.addEventListener("input", () => {
+          renderGhost(ghost, input.value);
+          const ok = normalize(input.value) === normalize(TARGET_PHRASE);
+          if (ok) localStorage.setItem("commitFinalPhrase", TARGET_PHRASE);
+          doneBtn.classList.toggle("active", ok);
+        });
+      }
+
+      doneBtn.addEventListener("click", () => {
+        if (!doneBtn.classList.contains("active")) return;
+        const finalText = (COMMIT_MODE === "V2") ? input.value.trim() : TARGET_PHRASE;
+        appendBubble(finalText, "user");
+        messages.push({ role: "user", text: finalText });
+        finishSimulation();
+      });
+
+      wrap.appendChild(title);
+      wrap.appendChild(sub);
+      wrap.appendChild(sw);
+      wrap.appendChild(doneBtn);
+
+      quickRepliesBox.appendChild(wrap);
+      input.focus();
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function normalize(s) { return (s || "").replace(/\s+/g, ""); }
+    function escapeHtml(s) {
+      return (s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+    function renderGhost(ghost, typed) {
+      const target = TARGET_PHRASE;
+      let matchedLen = 0;
+      while (matchedLen < typed.length && matchedLen < target.length &&
+             typed[matchedLen] === target[matchedLen]) {
+        matchedLen++;
+      }
+      const doneText = target.slice(0, matchedLen);
+      const wrongCount = typed.length - matchedLen;
+      let wrongText = "", restText = "";
+      if (wrongCount > 0) {
+        wrongText = target.slice(matchedLen, matchedLen + wrongCount);
+        restText = target.slice(matchedLen + wrongCount);
+      } else {
+        restText = target.slice(matchedLen);
+      }
+      ghost.innerHTML =
+        `<span class="done">${escapeHtml(doneText)}</span>` +
+        `<span class="wrong">${escapeHtml(wrongText)}</span>` +
+        `<span>${escapeHtml(restText)}</span>`;
+    }
+
+    /* ===== 퀵리플라이 / 스테이지 라우팅 ===== */
     function renderQuickReplies(replies) {
-      quickRepliesBox.innerHTML = ""; 
-      
+      quickRepliesBox.innerHTML = "";
+
       const isFinalStage = currentStage >= 6;
-      
+
       if (isFinalStage) {
-        // 🆕 마지막 단계: 슬로건 입력 전에 '수칙 확인 체크박스' 먼저 표시
-        //    (이미 체크 완료했으면 바로 슬로건 입력 모드로)
-        if (window.__rulesConfirmed) {
-          quickRepliesBox.style.display = "none";
-          chatInputContainer.style.display = "flex";
-          chatInput.placeholder = TARGET_PHRASE;
-          chatInput.focus();
-          return;
-        }
+        // 마지막 단계: 확인 → 약속 → 내면화 3단계 진입
         showRuleCheckboxes();
         return;
       }
 
       if (!replies || replies.length === 0) {
-        // ✅ 중간 단계인데 퀵리플라이가 비어있음 → 일반 자유 입력 (fallback)
-        //    (이전엔 이 경우 슬로건 입력 모드로 잘못 전환되어 '점핑'처럼 보였음)
         quickRepliesBox.style.display = "none";
         chatInputContainer.style.display = "flex";
         chatInput.placeholder = "메시지를 입력해주세요";
@@ -386,7 +546,6 @@
         return;
       }
 
-      // ✅ 일반: 퀵리플라이 버튼 표시
       quickRepliesBox.style.display = "flex";
       chatInputContainer.style.display = "none";
 
@@ -402,46 +561,19 @@
     function handleUserSelection(text) {
       appendBubble(text, "user");
       messages.push({ role: "user", text: text });
-
-      const cleanUserText = text.replace(/\s+/g, "");
-      const cleanTargetText = TARGET_PHRASE.replace(/\s+/g, "");
-      
-      if (cleanUserText === cleanTargetText) {
-        finishSimulation();
-        return; 
-      }
-
       requestBotReply();
     }
 
-    // 🆕 입력창 전송 — stage에 따라 일반 메시지 / 슬로건 검증 분기
+    // 중간 단계 자유 입력 전송 (마지막 단계는 3단계 UI가 처리하므로 여기선 일반 메시지만)
     function handleSendMessage() {
       const userText = chatInput.value.trim();
       if (!userText) return;
 
-      const isFinalStage = currentStage >= 6;
-
-      if (isFinalStage) {
-        // 마지막 단계: 슬로건 검증
-        const cleanUserText = userText.replace(/\s+/g, "");
-        const cleanTargetText = TARGET_PHRASE.replace(/\s+/g, "");
-
-        if (cleanUserText === cleanTargetText) {
-          appendBubble(userText, "user");
-          messages.push({ role: "user", text: userText });
-          chatInput.value = "";
-          finishSimulation();
-        } else {
-          alert("문구를 정확히 입력해주세요.\n\n" + TARGET_PHRASE);
-        }
-      } else {
-        // 중간 단계: 일반 메시지 전송
-        appendBubble(userText, "user");
-        messages.push({ role: "user", text: userText });
-        chatInput.value = "";
-        chatInputContainer.style.display = "none";
-        requestBotReply();
-      }
+      appendBubble(userText, "user");
+      messages.push({ role: "user", text: userText });
+      chatInput.value = "";
+      chatInputContainer.style.display = "none";
+      requestBotReply();
     }
 
     sendBtn.addEventListener("click", handleSendMessage);
