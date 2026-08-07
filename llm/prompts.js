@@ -10,6 +10,12 @@
 
 const path = require("path");
 const fs = require("fs");
+const {
+  buildScenarioBasedSafetyRulesFromPayload,
+  buildScenarioRulesForReport,
+  buildScenarioRulesBubbles,
+  formatScenarioRulesForPrompt
+} = require("./safetyRulesEngine");
 
 // 페르소나 라이브러리 로드 (모듈 시작 시 1회)
 let PERSONA_LIB = {};
@@ -394,8 +400,14 @@ function buildC2Prompt(payload, scenarioId, branchChoice) {
   const isStop = (branchChoice === "Stop");
   
   // 페르소나 + 트리거 기반 안전수칙 3개
-  const rules = generateSafetyRules(i.triggers, profileCode, i.riskType);
-  const rulesText = buildRulesForReport(rules);
+  // 시나리오 기반 감소대책 + 트리거/성향 기반 안전수칙 3개
+  const scenarioRulesResult = buildScenarioBasedSafetyRulesFromPayload(payload);
+  const rules = scenarioRulesResult.rules;
+  const rulesText = buildScenarioRulesForReport(rules);
+
+  console.log(
+    `✅ [C2 안전수칙] source=${scenarioRulesResult.source}, measures=${scenarioRulesResult.measuresCount}, rules=${rules.length}`
+  );
 
   let narrativeGuide = "";
   
@@ -495,8 +507,15 @@ function buildC3System(payload, scenarioId, branch, stage) {
   const timeGreeting = getTimeGreeting();
   
   // 페르소나 + 트리거 기반 안전수칙 3개
-  const rules = generateSafetyRules(i.triggers, profileCode, i.riskType);
-  const rulesText = formatRulesForPrompt(rules);
+  // 시나리오 기반 감소대책 + 트리거/성향 기반 안전수칙 3개
+  const scenarioRulesResult = buildScenarioBasedSafetyRulesFromPayload(payload);
+  const rules = scenarioRulesResult.rules;
+  const rulesText = formatScenarioRulesForPrompt(rules);
+
+  console.log(
+   `✅ [C3 안전수칙] source=${scenarioRulesResult.source}, measures=${scenarioRulesResult.measuresCount}, rules=${rules.length}`
+  );
+
 
   const splitInstruction = `
 [형식 규칙: 말풍선 나누기]
@@ -649,7 +668,7 @@ function buildC3System(payload, scenarioId, branch, stage) {
   else { 
     // Stage 6 — 안전수칙 단계
     // 수칙 3개를 완성된 말풍선 문자열로 미리 조립 (LLM이 빠뜨리지 못하게)
-    const rulesBubbles = buildRulesBubbles(rules);
+    const rulesBubbles = buildScenarioRulesBubbles(rules);
     if (branch === "Stop") {
       stageGuide = `
         목표: 마무리 및 다짐 (페르소나 안전수칙 적용).

@@ -1079,12 +1079,12 @@
       }
     ]
   },
-  "토목·기타 / 마감공사": {
-    "토목·기타": [
+  "공통": {
+    "공통": [
       {
         "id": 19,
-        "majorProcess": "토목·기타 / 마감공사",
-        "detailProcess": "토목·기타",
+        "majorProcess": "공통",
+        "detailProcess": "공통",
         "processContent": "기타(작업환경, 청소 등)",
         "scenario": "작업자가 환기시설의 호스를 점검하고 있다. 호스의 연결 불량으로 유해가스와 분진이 누출되면서, 작업자는 호흡을 어렵게 느끼고 질식 상태에 빠지며 결국 호흡기 질병이 발생한다.",
         "accidents": [
@@ -1096,8 +1096,8 @@
       },
       {
         "id": 22,
-        "majorProcess": "토목·기타 / 마감공사",
-        "detailProcess": "토목·기타",
+        "majorProcess": "공통",
+        "detailProcess": "공통",
         "processContent": "기타(작업환경, 청소 등)",
         "scenario": "작업자가 토목 공사 현장에서 청소 작업을 하고 있다. 환기시설의 유해가스 배출구가 충분히 돌출되지 않아 유독가스가 공간에 고여 있다. 작업자는 이러한 상황을 인식하지 못한 채 계속 작업하다가 갑자기 숨이 막혀 의식을 잃는다.",
         "accidents": [
@@ -1108,8 +1108,8 @@
       },
       {
         "id": 28,
-        "majorProcess": "토목·기타 / 마감공사",
-        "detailProcess": "토목·기타",
+        "majorProcess": "공통",
+        "detailProcess": "공통",
         "processContent": "기타(작업환경, 청소 등)",
         "scenario": "작업자가 마감공사 구역에서 청소 작업을 하고 있다. 분진과 유해가스가 발생하는 환경에서 환기 시설이 미설치된 채로 작업을 계속하다가, 산소 부족으로 인해 점차 호흡이 곤란해진다. 결국 작업자는 의식을 잃고 질식으로 인한 질병에 걸린다.",
         "accidents": [
@@ -1118,6 +1118,163 @@
         ],
         "primaryAccident": "질병",
         "riskLevel": "낮음\n(2)"
+      },
+      {
+        "id": 120,
+        "majorProcess": "공통",
+        "detailProcess": "공통",
+        "processContent": "공통",
+        "scenario": "작업자가 고속 회전체 근처에서 작업을 하고 있다. 비산 먼지가 발생하여 작업자가 이를 흡입하게 되고, 시간이 지남에 따라 호흡기 질환 증세가 나타나기 시작한다.",
+        "accidents": [
+          "질병"
+        ],
+        "primaryAccident": "질병",
+        "riskLevel": "보통(4)"
+      },
+      {
+        "id": 121,
+        "majorProcess": "공통",
+        "detailProcess": "공통",
+        "processContent": "공통",
+        "scenario": "작업자가 고속 절단기를 사용하여 재료를 절단하고 있다. 절단 작업 중 주의가 흐트러진 사이 날이 회전하며 손가락에 접촉하게 되고, 이로 인해 손가락이 깊게 절상된다.",
+        "accidents": [
+          "절상(절단,찔림,베임)"
+        ],
+        "primaryAccident": "절상(절단,찔림,베임)",
+        "riskLevel": "보통(4)"
+      },
+      {
+        "id": 122,
+        "majorProcess": "공통",
+        "detailProcess": "공통",
+        "processContent": "공통",
+        "scenario": "작업자가 악천후로 간풍이 부는 날에 인양 작업을 진행하고 있다. 바람에 날려진 자재가 낙하해 작업자의 머리에 맞는다.",
+        "accidents": [
+          "충돌 및 접촉"
+        ],
+        "primaryAccident": "충돌 및 접촉",
+        "riskLevel": "높음(6)"
+      },
+      {
+        "id": 123,
+        "majorProcess": "공통",
+        "detailProcess": "공통",
+        "processContent": "공통",
+        "scenario": "작업자가 가설 전선을 사용하여 전기 설비의 점검을 마친 후 전선을 정리하지 않고 현장에 방치한다. 누군가가 그 전선을 밟고 지나가면서 피복이 손상되어 노출된 부분에 접촉하게 되고, 이로 인해 작업자가 감전된다.",
+        "accidents": [
+          "감전"
+        ],
+        "primaryAccident": "감전",
+        "riskLevel": "보통(4)"
+      },
+      {
+        "id": 124,
+        "majorProcess": "공통",
+        "detailProcess": "공통",
+        "processContent": "공통",
+        "scenario": "작업자가 노면에서 바닥 정리 작업을 하고 있다. 작업자가 미처 확인하지 못한 돌출물에 걸려 넘어지며 균형을 잃는다. 그 결과 무릎과 얼굴을 크게 다치게 된다.",
+        "accidents": [
+          "넘어짐"
+        ],
+        "primaryAccident": "넘어짐",
+        "riskLevel": "낮음\n(2)"
+      },
+      {
+        "id": 125,
+        "majorProcess": "공통",
+        "detailProcess": "공통",
+        "processContent": "공통",
+        "scenario": "작업자가 전동 공구를 사용하여 블록을 가공하고 있다. 그 순간 전동 공구의 배선에서 누전이 발생하여 작업자는 감전을 당한다.",
+        "accidents": [
+          "감전"
+        ],
+        "primaryAccident": "감전",
+        "riskLevel": "높음(6)"
+      },
+      {
+        "id": 126,
+        "majorProcess": "공통",
+        "detailProcess": "공통",
+        "processContent": "공통",
+        "scenario": "작업자가 양중 장비를 사용하여 물건을 들어 올리고 있다. 양중 와이어의 결손으로 인해 물체가 떨어져 작업자의 머리 위로 낙하하며 충돌한다.",
+        "accidents": [
+          "충돌 및 접촉"
+        ],
+        "primaryAccident": "충돌 및 접촉",
+        "riskLevel": "보통(4)"
+      },
+      {
+        "id": 127,
+        "majorProcess": "공통",
+        "detailProcess": "공통",
+        "processContent": "공통",
+        "scenario": "작업자가 석면을 취급하는 작업장에서 작업하고 있다. 석면 취급 작업장에 경고 표지가 설치되지 않아, 다른 공종의 근로자가 무방비 상태로 작업장에 들어온다. 이로 인해 작업자와 근로자가 부딪히고, 작업자는 석면에 장기간 노출되어 질병에 걸리게 된다.",
+        "accidents": [
+          "충돌 및 접촉",
+          "질병"
+        ],
+        "primaryAccident": "충돌 및 접촉",
+        "riskLevel": "높음(6)"
+      },
+      {
+        "id": 128,
+        "majorProcess": "공통",
+        "detailProcess": "공통",
+        "processContent": "공통",
+        "scenario": "작업자가 출입 통제가 미흡한 위험 장소에 무단으로 들어간다. 작업자가 안전 장비 없이 주의하지 않다가 높이에서 발을 헛딛고 균형을 잃어 2m 아래로 떨어진다.",
+        "accidents": [
+          "떨어짐"
+        ],
+        "primaryAccident": "떨어짐",
+        "riskLevel": "보통(4)"
+      },
+      {
+        "id": 129,
+        "majorProcess": "공통",
+        "detailProcess": "공통",
+        "processContent": "공통",
+        "scenario": "작업자가 자재가 쌓인 구역에서 자재를 정리하고 있다. 그러나 자재가 너무 과다하게 쌓여 있어 불안정한 상태이다. 작업자가 자재를 옮기려는 순간 쌓인 자재가 전도되며 작업자가 그 아래 깔리게 된다.",
+        "accidents": [
+          "깔림"
+        ],
+        "primaryAccident": "깔림",
+        "riskLevel": "보통(4)"
+      },
+      {
+        "id": 130,
+        "majorProcess": "공통",
+        "detailProcess": "공통",
+        "processContent": "공통",
+        "scenario": "작업자가 크레인으로 고압선로 근처에서 물체를 옮기고 있다. 크레인의 붐이 고압선로에 접촉하며 전기가 흐르고, 작업자는 감전되어 손에 심한 화상을 입는다.",
+        "accidents": [
+          "감전"
+        ],
+        "primaryAccident": "감전",
+        "riskLevel": "높음(9)"
+      },
+      {
+        "id": 131,
+        "majorProcess": "공통",
+        "detailProcess": "공통",
+        "processContent": "공통",
+        "scenario": "작업자가 테이블 리프트 상부에서 용접 작업을 진행하고 있다. 용접 과정에서 발생한 불꽃이 작업자의 피부에 떨어져 심한 화상을 입는다.",
+        "accidents": [
+          "화상"
+        ],
+        "primaryAccident": "화상",
+        "riskLevel": "높음(6)"
+      },
+      {
+        "id": 132,
+        "majorProcess": "공통",
+        "detailProcess": "공통",
+        "processContent": "공통",
+        "scenario": "작업자가 골조에 해머 드릴로 천공 작업을 진행하고 있다. 천공 과정에서 비산물이 튀어 작업자의 얼굴과 눈에 부딪힌다. 작업자는 충격으로 인해 작업 중인 장비를 놓치고 임시로 설치된 구조물에 부딪혀 다리에 타박상을 입는다.",
+        "accidents": [
+          "충돌 및 접촉"
+        ],
+        "primaryAccident": "충돌 및 접촉",
+        "riskLevel": "낮음(2)"
       }
     ]
   },
@@ -1244,6 +1401,18 @@
         ],
         "primaryAccident": "감전",
         "riskLevel": "높음(9)"
+      },
+      {
+        "id": 40,
+        "majorProcess": "골조공사",
+        "detailProcess": "거푸집 작업",
+        "processContent": "거푸집 작업, 양중기 작업",
+        "scenario": "작업자가 타워크레인 아래에서 거푸집 제작용 목재를 인양하고 있다. 그러나 고정이 제대로 이루어지지 않은 목재가 갑자기 떨어져 작업자의 머리 위로 충돌한다.",
+        "accidents": [
+          "충돌 및 접촉"
+        ],
+        "primaryAccident": "충돌 및 접촉",
+        "riskLevel": "높음(6)"
       },
       {
         "id": 41,
@@ -1667,27 +1836,11 @@
       }
     ]
   },
-  "골조공사 / 양중·운반": {
-    "거푸집 작업": [
-      {
-        "id": 40,
-        "majorProcess": "골조공사 / 양중·운반",
-        "detailProcess": "거푸집 작업",
-        "processContent": "거푸집 작업, 양중기 작업",
-        "scenario": "작업자가 타워크레인 아래에서 거푸집 제작용 목재를 인양하고 있다. 그러나 고정이 제대로 이루어지지 않은 목재가 갑자기 떨어져 작업자의 머리 위로 충돌한다.",
-        "accidents": [
-          "충돌 및 접촉"
-        ],
-        "primaryAccident": "충돌 및 접촉",
-        "riskLevel": "높음(6)"
-      }
-    ]
-  },
-  "설비공사 / 마감공사": {
+  "설비공사": {
     "설비공사": [
       {
         "id": 45,
-        "majorProcess": "설비공사 / 마감공사",
+        "majorProcess": "설비공사",
         "detailProcess": "설비공사",
         "processContent": "설비보온 작업, 내부도장(실내도장)",
         "scenario": "작업자가 테이블 리프트에 탑승하여 배관설비 작업을 위해 상승하고 있다. 작업 높이에 부적합한 테이블 리프트로 인해 리프트의 기계적 부분과 바닥 사이에 발이 끼이면서 작업자는 움직일 수 없게 된다.",
@@ -1696,11 +1849,7 @@
         ],
         "primaryAccident": "끼임",
         "riskLevel": "높음(6)"
-      }
-    ]
-  },
-  "설비공사": {
-    "설비공사": [
+      },
       {
         "id": 46,
         "majorProcess": "설비공사",
@@ -2441,173 +2590,12 @@
       }
     ]
   },
-  "공통": {
-    "공통": [
-      {
-        "id": 120,
-        "majorProcess": "공통",
-        "detailProcess": "공통",
-        "processContent": "공통",
-        "scenario": "작업자가 고속 회전체 근처에서 작업을 하고 있다. 비산 먼지가 발생하여 작업자가 이를 흡입하게 되고, 시간이 지남에 따라 호흡기 질환 증세가 나타나기 시작한다.",
-        "accidents": [
-          "질병"
-        ],
-        "primaryAccident": "질병",
-        "riskLevel": "보통(4)"
-      },
-      {
-        "id": 121,
-        "majorProcess": "공통",
-        "detailProcess": "공통",
-        "processContent": "공통",
-        "scenario": "작업자가 고속 절단기를 사용하여 재료를 절단하고 있다. 절단 작업 중 주의가 흐트러진 사이 날이 회전하며 손가락에 접촉하게 되고, 이로 인해 손가락이 깊게 절상된다.",
-        "accidents": [
-          "절상(절단,찔림,베임)"
-        ],
-        "primaryAccident": "절상(절단,찔림,베임)",
-        "riskLevel": "보통(4)"
-      },
-      {
-        "id": 122,
-        "majorProcess": "공통",
-        "detailProcess": "공통",
-        "processContent": "공통",
-        "scenario": "작업자가 악천후로 간풍이 부는 날에 인양 작업을 진행하고 있다. 바람에 날려진 자재가 낙하해 작업자의 머리에 맞는다.",
-        "accidents": [
-          "충돌 및 접촉"
-        ],
-        "primaryAccident": "충돌 및 접촉",
-        "riskLevel": "높음(6)"
-      },
-      {
-        "id": 123,
-        "majorProcess": "공통",
-        "detailProcess": "공통",
-        "processContent": "공통",
-        "scenario": "작업자가 가설 전선을 사용하여 전기 설비의 점검을 마친 후 전선을 정리하지 않고 현장에 방치한다. 누군가가 그 전선을 밟고 지나가면서 피복이 손상되어 노출된 부분에 접촉하게 되고, 이로 인해 작업자가 감전된다.",
-        "accidents": [
-          "감전"
-        ],
-        "primaryAccident": "감전",
-        "riskLevel": "보통(4)"
-      },
-      {
-        "id": 124,
-        "majorProcess": "공통",
-        "detailProcess": "공통",
-        "processContent": "공통",
-        "scenario": "작업자가 노면에서 바닥 정리 작업을 하고 있다. 작업자가 미처 확인하지 못한 돌출물에 걸려 넘어지며 균형을 잃는다. 그 결과 무릎과 얼굴을 크게 다치게 된다.",
-        "accidents": [
-          "넘어짐"
-        ],
-        "primaryAccident": "넘어짐",
-        "riskLevel": "낮음\n(2)"
-      },
-      {
-        "id": 125,
-        "majorProcess": "공통",
-        "detailProcess": "공통",
-        "processContent": "공통",
-        "scenario": "작업자가 전동 공구를 사용하여 블록을 가공하고 있다. 그 순간 전동 공구의 배선에서 누전이 발생하여 작업자는 감전을 당한다.",
-        "accidents": [
-          "감전"
-        ],
-        "primaryAccident": "감전",
-        "riskLevel": "높음(6)"
-      },
-      {
-        "id": 126,
-        "majorProcess": "공통",
-        "detailProcess": "공통",
-        "processContent": "공통",
-        "scenario": "작업자가 양중 장비를 사용하여 물건을 들어 올리고 있다. 양중 와이어의 결손으로 인해 물체가 떨어져 작업자의 머리 위로 낙하하며 충돌한다.",
-        "accidents": [
-          "충돌 및 접촉"
-        ],
-        "primaryAccident": "충돌 및 접촉",
-        "riskLevel": "보통(4)"
-      },
-      {
-        "id": 127,
-        "majorProcess": "공통",
-        "detailProcess": "공통",
-        "processContent": "공통",
-        "scenario": "작업자가 석면을 취급하는 작업장에서 작업하고 있다. 석면 취급 작업장에 경고 표지가 설치되지 않아, 다른 공종의 근로자가 무방비 상태로 작업장에 들어온다. 이로 인해 작업자와 근로자가 부딪히고, 작업자는 석면에 장기간 노출되어 질병에 걸리게 된다.",
-        "accidents": [
-          "충돌 및 접촉",
-          "질병"
-        ],
-        "primaryAccident": "충돌 및 접촉",
-        "riskLevel": "높음(6)"
-      },
-      {
-        "id": 128,
-        "majorProcess": "공통",
-        "detailProcess": "공통",
-        "processContent": "공통",
-        "scenario": "작업자가 출입 통제가 미흡한 위험 장소에 무단으로 들어간다. 작업자가 안전 장비 없이 주의하지 않다가 높이에서 발을 헛딛고 균형을 잃어 2m 아래로 떨어진다.",
-        "accidents": [
-          "떨어짐"
-        ],
-        "primaryAccident": "떨어짐",
-        "riskLevel": "보통(4)"
-      },
-      {
-        "id": 129,
-        "majorProcess": "공통",
-        "detailProcess": "공통",
-        "processContent": "공통",
-        "scenario": "작업자가 자재가 쌓인 구역에서 자재를 정리하고 있다. 그러나 자재가 너무 과다하게 쌓여 있어 불안정한 상태이다. 작업자가 자재를 옮기려는 순간 쌓인 자재가 전도되며 작업자가 그 아래 깔리게 된다.",
-        "accidents": [
-          "깔림"
-        ],
-        "primaryAccident": "깔림",
-        "riskLevel": "보통(4)"
-      },
-      {
-        "id": 130,
-        "majorProcess": "공통",
-        "detailProcess": "공통",
-        "processContent": "공통",
-        "scenario": "작업자가 크레인으로 고압선로 근처에서 물체를 옮기고 있다. 크레인의 붐이 고압선로에 접촉하며 전기가 흐르고, 작업자는 감전되어 손에 심한 화상을 입는다.",
-        "accidents": [
-          "감전"
-        ],
-        "primaryAccident": "감전",
-        "riskLevel": "높음(9)"
-      },
-      {
-        "id": 131,
-        "majorProcess": "공통",
-        "detailProcess": "공통",
-        "processContent": "공통",
-        "scenario": "작업자가 테이블 리프트 상부에서 용접 작업을 진행하고 있다. 용접 과정에서 발생한 불꽃이 작업자의 피부에 떨어져 심한 화상을 입는다.",
-        "accidents": [
-          "화상"
-        ],
-        "primaryAccident": "화상",
-        "riskLevel": "높음(6)"
-      },
-      {
-        "id": 132,
-        "majorProcess": "공통",
-        "detailProcess": "공통",
-        "processContent": "공통",
-        "scenario": "작업자가 골조에 해머 드릴로 천공 작업을 진행하고 있다. 천공 과정에서 비산물이 튀어 작업자의 얼굴과 눈에 부딪힌다. 작업자는 충격으로 인해 작업 중인 장비를 놓치고 임시로 설치된 구조물에 부딪혀 다리에 타박상을 입는다.",
-        "accidents": [
-          "충돌 및 접촉"
-        ],
-        "primaryAccident": "충돌 및 접촉",
-        "riskLevel": "낮음(2)"
-      }
-    ]
-  },
   "양중·운반": {
-    "양중작업": [
+    "양중·운반": [
       {
         "id": 208,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중작업",
         "scenario": "작업자가 비계 최상부에서 윈치를 설치하려고 한다. 안전벨트 고리를 체결하지 않은 상태로 작업을 진행하다가 균형을 잃고 3m 아래 바닥으로 떨어진다.",
         "accidents": [
@@ -2619,7 +2607,7 @@
       {
         "id": 209,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중기 작업",
         "scenario": "작업자가 양중기 작업을 위해 고압선 인근에서 물체를 들어올리고 있다. 신호수 없이 작업을 진행하던 중, 전선이 의도치 않게 양중기의 팔에 접촉하게 되고, 이로 인해 전류에 감전된다.",
         "accidents": [
@@ -2631,7 +2619,7 @@
       {
         "id": 210,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중기 작업",
         "scenario": "작업자가 이동식 크레인으로 물체를 인양하고 있다. 신호체계가 불량하여 인양물이 갑자기 낙하하며 작업자에게 충돌한다.",
         "accidents": [
@@ -2643,7 +2631,7 @@
       {
         "id": 211,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중기 작업",
         "scenario": "작업자가 건설용 리프트에서 하차한 후, 계속 상승 중인 리프트에 다시 탑승하려고 한다. 이때 운반구와 출입구 상부 골조 사이에 팔이 끼이게 된다. 작업자는 고통을 느끼며 즉시 구조를 요청한다.",
         "accidents": [
@@ -2655,7 +2643,7 @@
       {
         "id": 212,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중기 작업",
         "scenario": "작업자가 타워크레인에서 텔레스코핑 작업을 수행하고 있다. 마스트 내부에 설치된 사다리가 제대로 장착되지 않아 작업 중 갑작스럽게 탈락하고, 작업자는 사다리와 함께 지상 바닥으로 떨어진다.",
         "accidents": [
@@ -2667,7 +2655,7 @@
       {
         "id": 213,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중기 작업",
         "scenario": "작업자가 타워크레인으로 콘크리트 타설용 호퍼를 양중 작업하고 있다. 호퍼의 위치를 확인하지 못한 상태에서 작업을 진행하던 중, 호퍼 하부와 트러스 지지대 상부 사이에 깔려 움직이지 못하게 된다.",
         "accidents": [
@@ -2679,7 +2667,7 @@
       {
         "id": 214,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중기 작업",
         "scenario": "작업자가 이동식 크레인으로 타워크레인의 타워헤드 앞쪽 프레임을 인상하고 있다. 섬유로프가 갑자기 파단되며, 타워헤드 앞쪽 프레임이 낙하하면서 작업자 아래로 깔린다.",
         "accidents": [
@@ -2691,7 +2679,7 @@
       {
         "id": 215,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중기 작업",
         "scenario": "작업자가 컨테이너 야적장에서 이동하는 과정에서 기중기로 인양 중인 컨테이너를 발견하지 못한다. 그 순간 컨테이너 하부에 무관심하게 들어서면서 작업자는 컨테이너에 깔린다.",
         "accidents": [
@@ -2704,7 +2692,7 @@
       {
         "id": 216,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중작업",
         "scenario": "작업자가 안전발판 위에 자재를 쌓아 양중작업을 하고 있다. 자재를 과적재한 발판이 하중을 견디지 못하고 파손되면서, 발판에서 떨어진 자재가 아래에서 작업 중인 동료에게 떨어진다.",
         "accidents": [
@@ -2717,7 +2705,7 @@
       {
         "id": 217,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중기 작업",
         "scenario": "작업자가 고소작업차에 탑승하여 곤도라를 운반하고 있다. 곤도라가 과적으로 적재되었고, 탑승 인원이 너무 많아 균형을 잃은 순간 곤도라가 낙하한다. 낙하하면서 작업자는 고소작업차에서 떨어져 바닥에 충돌하고, 곤도라가 떨어지는 과정에서 함께한 다른 작업자와 접촉한다.",
         "accidents": [
@@ -2730,7 +2718,7 @@
       {
         "id": 218,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중기 작업",
         "scenario": "작업자가 타워크레인으로 인양 작업을 진행하고 있다. 신호수가 전달하는 신호와 운전원의 신호가 통일되지 않아, 인양중인 물체가 신호수를 향해 급격히 움직인다. 물체가 신호수를 충격하여 다리에 심한 부상을 입힌다.",
         "accidents": [
@@ -2742,7 +2730,7 @@
       {
         "id": 219,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중기 작업",
         "scenario": "작업자가 이동식 타워크레인으로 자재를 양중하고 있다. 아웃트리거 하부의 지반이 침하하면서 크레인이 전도되어, 자재가 작업자 쪽으로 떨어진다. 작업자는 떨어진 자재에 깔리며 심각한 부상을 입는다.",
         "accidents": [
@@ -2755,7 +2743,7 @@
       {
         "id": 220,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중기 작업",
         "scenario": "작업자가 고소작업차를 이용해 높은 위치에서 양중작업을 수행하고 있다. 그러나 곤도라에 수직 구명줄이 설치되어 있지 않아 작업 중 몸의 균형을 잃게 된다. 그 결과 작업자는 고소작업차에서 떨어져 바닥으로 추락한다.",
         "accidents": [
@@ -2767,7 +2755,7 @@
       {
         "id": 221,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중기 작업",
         "scenario": "작업자가 타워크레인 7번째 마스트 인상작업을 진행하고 있다. 이때 타워크레인의 상부구조물이 붕괴되면서 운전석이 함께 무너진다. 작업자는 운전석에 탑승한 채로 10m 아래 지면으로 떨어진다.",
         "accidents": [
@@ -2779,7 +2767,7 @@
       {
         "id": 222,
         "majorProcess": "양중·운반",
-        "detailProcess": "양중작업",
+        "detailProcess": "양중·운반",
         "processContent": "양중기 작업",
         "scenario": "작업자가 타워크레인으로 인양 작업을 진행하고 있다. 인양하려는 물체가 2줄걸이로 체결되지 않아 작업 중 물체가 흔들리기 시작한다. 이때 아래에서 작업하던 다른 작업자가 흔들리는 물체에 맞아 부상을 입는다.",
         "accidents": [

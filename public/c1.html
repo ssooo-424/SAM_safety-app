@@ -267,10 +267,6 @@
               comEl.textContent = "→ " + commentPart;
               textWrap.appendChild(comEl);
             }
-            const confirmLabel = document.createElement("span");
-            confirmLabel.className = "rule-confirm-label";
-            confirmLabel.textContent = "이 수칙, 현장에서 실천할 수 있다";
-            textWrap.appendChild(confirmLabel);
 
             cb.addEventListener("change", () => {
               item.classList.toggle("checked", cb.checked);
